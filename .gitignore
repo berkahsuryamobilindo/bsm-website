@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+coverage/
+.env*
+!.env.example
+.vercel/
+.firebase/
+*.log
+*.pem
+*serviceAccount*.json
+*adminsdk*.json
+next-env.d.ts
+*.tsbuildinfo

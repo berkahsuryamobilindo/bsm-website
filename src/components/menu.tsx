@@ -1,0 +1,8 @@
+'use client';
+import Link from 'next/link';import {usePathname} from 'next/navigation';import {useEffect,useState} from 'react';import {nav} from '@/lib/site';
+const icons=['M3 11l9-7 9 7v9h-6v-6H9v6H3z','M12 3a9 9 0 100 18 9 9 0 000-18zm0 8v6m0-10v1','M14 6a4 4 0 00-5 5l-6 6 4 4 6-6a4 4 0 005-5l-3 3-3-3z','M4 16v-4l2-5h12l2 5v4zM7 16v3m10-3v3M4 12h16','M6 3h9l4 4v14H6zM9 11h7M9 15h7','M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12zm0-10v-3'];
+export function Menu(){const p=usePathname();const on=(h:string)=>(h==='/'?p===h:p.startsWith(h)||(h==='/katalog'&&p.startsWith('/mobil')))?'page' as const:undefined;
+return <><nav aria-label="Utama" className="glass hidden gap-1 p-1.5 md:flex" style={{borderRadius:999}}>{nav.map(([h,l])=><Link key={h} href={h} aria-current={on(h)} className="rounded-full px-4 py-2 font-bold aria-[current]:bg-white/15 aria-[current]:text-gold2">{l}</Link>)}</nav>
+<nav aria-label="Navigasi bawah" className="glass dock">{nav.map(([h,l],i)=><Link key={h} href={h} aria-current={on(h)}><svg aria-hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={icons[i]}/></svg>{l.split(' ')[0]}</Link>)}</nav></>}
+export function ServiceWorker(){useEffect(()=>{if('serviceWorker' in navigator&&process.env.NODE_ENV==='production')navigator.serviceWorker.register('/sw.js').catch(()=>{})},[]);return null}
+export function Share(){const [ok,setOk]=useState(false);return <button type="button" className="btn alt" onClick={()=>{const url=location.href;if(navigator.share)navigator.share({url}).catch(()=>{});else navigator.clipboard?.writeText(url).then(()=>setOk(true))}}>{ok?'Tautan disalin':'Bagikan'}</button>}

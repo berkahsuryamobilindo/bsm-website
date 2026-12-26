@@ -1,0 +1,1 @@
+import Link from 'next/link';export default function N(){return <div className="wrap sec"><h1>Halaman atau unit tidak tersedia</h1><Link className="btn mt-4" href="/katalog">Lihat katalog</Link></div>}

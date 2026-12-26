@@ -1,0 +1,4 @@
+{"rules":{".read":false,".write":false,
+"publicVehicles":{".read":true,".indexOn":["slug","publishedAt"]},
+"publicArticles":{".read":true,".indexOn":["slug","publishedAt","category"]},
+"settings":{"public":{".read":true}}}}
